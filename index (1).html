@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Under Your Jacket ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--cream:#f6eee8;--rose:#d9a9a8;--wine:#6e3948;--ink:#2d2025}
+*{box-sizing:border-box}body{margin:0;background:#171a24;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.38}
+.drop{position:absolute;width:1px;height:70px;background:linear-gradient(transparent,rgba(200,210,230,.4));animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+.page{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px}
+.panel{width:min(720px,100%);text-align:center;padding:clamp(24px,6vw,64px);border:1px solid rgba(255,255,255,.12);border-radius:28px;background:linear-gradient(145deg,rgba(36,39,53,.88),rgba(35,24,32,.92));box-shadow:0 30px 100px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:#d7b4b7}.title{font:500 clamp(48px,10vw,82px)/.98 'Cormorant Garamond',serif;margin:20px 0 12px}.subtitle{color:#d7c9ce;font-size:14px;line-height:1.8;max-width:440px;margin:0 auto 28px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid rgba(240,205,208,.48);border-radius:999px;padding:13px 25px;background:rgba(218,170,176,.12);transition:.25s}button:hover{background:rgba(218,170,176,.25);transform:translateY(-2px)}
+#letter{display:none;animation:fade .9s ease}@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.poem{font:italic 20px/1.8 'Cormorant Garamond',serif;color:#f3e6e4;white-space:pre-line;margin:26px auto;max-width:510px}.divider{width:54px;height:1px;background:#bd858e;margin:28px auto}.secret{display:none;font:italic 24px/1.6 'Cormorant Garamond',serif;color:#f2c9cd;margin:22px auto;max-width:480px}.tiny{font-size:11px;color:#a9a0a7;margin-top:24px}.music{font-size:12px;color:#d9c5c9;margin-top:18px}.songbox{margin:22px auto 8px;max-width:420px}.songbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}.songlabel{font-size:12px;color:#d9c5c9;margin-bottom:10px}
+.heart{position:fixed;pointer-events:none;z-index:5;font-size:18px;animation:float 2.5s ease-out forwards}@keyframes float{to{transform:translateY(-150px) scale(.2);opacity:0}}
+@media(max-width:500px){.panel{padding:26px 20px}.poem{font-size:19px}.title{font-size:56px}}
+</style>
+</head>
+<body>
+<div id="rain"></div>
+<main class="page"><section class="panel">
+<div id="opening">
+<div class="kicker">a little memory, just for you</div>
+<h1 class="title">Under Your<br><i>Jacket</i></h1>
+<p class="subtitle">Some moments are small enough to fit inside a memory,<br>but big enough to stay in your heart forever.</p>
+<button id="openBtn">Open this little letter ♡</button>
+<p class="tiny">turn the sound on, if you can</p>
+</div>
+<div id="letter">
+<div class="kicker">that rainy day with you</div>
+<h1 class="title">Under Your <i>Jacket</i></h1>
+<div class="divider"></div>
+<div class="poem">The rain was falling all around,
+the sky had turned a shade of grey,
+but underneath your jacket, love,
+I found my favourite place to stay.
+
+We had no shelter, none to spare,
+just your jacket and the pouring sky,
+but I would choose that little space
+a thousand times, and never ask why.
+
+The world was cold, the streets were wet,
+and rain was falling everywhere,
+but somehow I forgot the weather
+when I was standing close to you there.
+
+And maybe it was just a moment,
+a little thing that time will pass,
+but I wish moments like those with you
+could stay forever, never last less.
+
+So if the skies turn grey again,
+and rain comes pouring from above,
+I don't need a roof, don't need the sun—
+just your jacket, and your love.</div>
+<div class="divider"></div>
+<button id="secretBtn">One more thing…</button>
+<div id="secret" class="secret">If I could pause time, I think I'd choose that rainy moment.<br>Just you and me, sharing your jacket, while the whole world kept raining. ♡</div>
+<div class="songbox" id="songbox" style="display:none"><div class="songlabel">♫ our song — press play if it doesn’t start</div><iframe id="songPlayer" title="Our song on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="music" id="musicStatus">♫ A song for our little rainy moment</div>
+<p class="tiny">made with love, and a memory i never want to forget.</p>
+</div>
+</section></main>
+
+<script>
+const rain=document.getElementById('rain');
+for(let i=0;i<95;i++){let d=document.createElement('i');d.className='drop';d.style.left=Math.random()*100+'%';d.style.animationDuration=(.55+Math.random()*1.1)+'s';d.style.animationDelay=(-Math.random()*3)+'s';d.style.opacity=Math.random()*.6;rain.appendChild(d)}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ document.getElementById('opening').style.display='none';document.getElementById('letter').style.display='block';
+ const player=document.getElementById('songPlayer');document.getElementById('songbox').style.display='block';
+ player.src='https://www.youtube.com/embed/9AeJ99AdU60?autoplay=1&playsinline=1';
+ document.getElementById('musicStatus').textContent='♫ our song';
+ for(let i=0;i<14;i++){setTimeout(()=>{let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=(20+Math.random()*60)+'vw';h.style.top=(55+Math.random()*30)+'vh';document.body.appendChild(h);setTimeout(()=>h.remove(),2600)},i*120)}
+});
+document.getElementById('secretBtn').addEventListener('click',()=>{let s=document.getElementById('secret');s.style.display='block';document.getElementById('secretBtn').textContent='♡';document.getElementById('secretBtn').disabled=true});
+</script>
+</body>
+</html>
